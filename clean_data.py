@@ -15,7 +15,7 @@ df = df.drop_duplicates()
 for col in df.select_dtypes(include="object").columns:
     df[col] = df[col].astype("string").str.strip()
 
-# rating-এ ভুল করে ঢোকা duration মান সরানো
+# Move misplaced duration values out of rating
 misplaced = df["rating"].str.contains(r"\bmin\b", case=False, na=False)
 misplaced_count = int(misplaced.sum())
 df.loc[misplaced & df["duration"].isna(), "duration"] = df.loc[misplaced & df["duration"].isna(), "rating"]
